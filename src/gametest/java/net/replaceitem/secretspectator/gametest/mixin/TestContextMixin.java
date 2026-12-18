@@ -7,6 +7,7 @@ import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.*;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.network.ClientDebugInfo;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.minecraft.server.players.NameAndId;
@@ -38,7 +39,7 @@ public abstract class TestContextMixin implements TestContextExtension {
         PlayerList playerManager = server.getPlayerList();
         FakeTestPlayer fakeTestPlayer = new FakeTestPlayer(server, world, profile, ClientInformation.createDefault(), options.getGameMode());
         setOpLevel(playerManager.getOps(), fakeTestPlayer.nameAndId(), options.getOpLevel());
-        playerManager.placeNewPlayer(new FakeTestConnection(PacketFlow.SERVERBOUND), fakeTestPlayer, new CommonListenerCookie(profile, 0, fakeTestPlayer.clientInformation(), false));
+        playerManager.placeNewPlayer(new FakeTestConnection(PacketFlow.SERVERBOUND), fakeTestPlayer, new CommonListenerCookie(profile, 0, fakeTestPlayer.clientInformation(), false, new ClientDebugInfo()));
         fakeTestPlayer.loadInitialData();
         fakeTestPlayer.snapTo(this.getBounds().getCenter(), 0, 0);
         return fakeTestPlayer;
